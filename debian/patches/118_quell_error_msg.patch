@@ -1,0 +1,41 @@
+From: Ubuntu X-SWAT <ubuntu-x@lists.ubuntu.com>
+Date: Mon, 27 Nov 2023 16:42:01 +0000
+Subject: Don't print error "Unable to find a synaptics device" when used on
+ system that doesn't have a touchpad anyway.
+
+Bug-Ubuntu: https://launchpad.net/bugs/716712
+---
+ tools/synclient.c | 4 +---
+ tools/syndaemon.c | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/tools/synclient.c b/tools/synclient.c
+index a290fbf..5b229a1 100644
+--- a/tools/synclient.c
++++ b/tools/synclient.c
+@@ -298,9 +298,7 @@ dp_get_device(Display * dpy)
+  unwind:
+     XFree(properties);
+     XFreeDeviceList(info);
+-    if (!dev)
+-        fprintf(stderr, "Unable to find a synaptics device.\n");
+-    else if (error && dev) {
++    if (error && dev) {
+         XCloseDevice(dpy, dev);
+         dev = NULL;
+     }
+diff --git a/tools/syndaemon.c b/tools/syndaemon.c
+index 575bc6c..bac11d9 100644
+--- a/tools/syndaemon.c
++++ b/tools/syndaemon.c
+@@ -553,9 +553,7 @@ dp_get_device(Display * dpy)
+  unwind:
+     XFree(properties);
+     XFreeDeviceList(info);
+-    if (!dev)
+-        fprintf(stderr, "Unable to find a synaptics device.\n");
+-    else if (error && dev) {
++    if (error && dev) {
+         XCloseDevice(dpy, dev);
+         dev = NULL;
+     }

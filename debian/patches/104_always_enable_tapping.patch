@@ -1,0 +1,28 @@
+From: Ubuntu X-SWAT <ubuntu-x@lists.ubuntu.com>
+Date: Mon, 27 Nov 2023 16:42:01 +0000
+Subject: Enable tapping even when a physical left button is available.
+
+Bug-Ubuntu: https://launchpad.net/bugs/320585
+---
+ src/synaptics.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/synaptics.c b/src/synaptics.c
+index 981fe7a..eada4af 100644
+--- a/src/synaptics.c
++++ b/src/synaptics.c
+@@ -622,10 +622,10 @@ set_default_parameters(InputInfoPtr pInfo)
+     palmMinWidth = priv->minw + range * (10.0 / 16);
+     emulateTwoFingerMinW = priv->minw + range * (7.0 / 16);
+ 
+-    /* Enable tap if we don't have a phys left button */
+-    tapButton1 = priv->has_left ? 0 : 1;
+-    tapButton2 = priv->has_left ? 0 : 3;
+-    tapButton3 = priv->has_left ? 0 : 2;
++    /* Enable tap */
++    tapButton1 = 1;
++    tapButton2 = 3;
++    tapButton3 = 2;
+ 
+     /* Enable multifinger-click if only have one physical button,
+        otherwise clickFinger is always button 1. */

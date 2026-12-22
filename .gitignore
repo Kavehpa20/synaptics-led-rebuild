@@ -1,0 +1,23 @@
+# Build artifacts
+.deps/
+.libs/
+*.o
+*.lo
+*.la
+*.lai
+*.Po
+*.Plo
+stamp-h1
+
+# Generated binaries
+tools/synclient
+tools/syndaemon
+
+# Debian package build outputs
+*.deb
+*.ddeb
+*.changes
+*.buildinfo
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files

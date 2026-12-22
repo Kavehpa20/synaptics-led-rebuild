@@ -1,0 +1,22 @@
+From: Ubuntu X-SWAT <ubuntu-x@lists.ubuntu.com>
+Date: Mon, 27 Nov 2023 16:42:01 +0000
+Subject: Disable three touch tap in favor of uTouch gestures.
+
+Bug-Ubuntu: https://launchpad.net/bugs/961725
+---
+ src/synaptics.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/synaptics.c b/src/synaptics.c
+index e967904..a913f72 100644
+--- a/src/synaptics.c
++++ b/src/synaptics.c
+@@ -625,7 +625,7 @@ set_default_parameters(InputInfoPtr pInfo)
+     /* Enable tap */
+     tapButton1 = 1;
+     tapButton2 = 3;
+-    tapButton3 = 2;
++    tapButton3 = 0; /* Disabled by default so three-touch gestures work */
+ 
+     /* Enable multifinger-click if only have one physical button,
+        otherwise clickFinger is always button 1. */
