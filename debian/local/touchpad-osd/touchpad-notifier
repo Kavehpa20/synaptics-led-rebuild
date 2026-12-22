@@ -1,0 +1,27 @@
+#!/bin/bash
+set -u
+
+DEVICE="SynPS/2 Synaptics TouchPad"
+OSD="/usr/bin/touchpad-osd"
+last=""
+
+while true; do
+    current=$(xinput list-props "$DEVICE" 2>/dev/null | awk -F: '/Synaptics Off \(/ {gsub(/[[:space:]]/, "", $2); print $2; exit}')
+
+    if [[ "$current" =~ ^[01]$ ]]; then
+        if [[ -z "$last" ]]; then
+            last="$current"
+        elif [[ "$current" != "$last" ]]; then
+            if [[ "$current" == "1" ]]; then
+                "$OSD" disabled
+            else
+                "$OSD" enabled
+            fi
+            last="$current"
+        fi
+    else
+        last=""
+    fi
+
+    sleep 0.3
+done

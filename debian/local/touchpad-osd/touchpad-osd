@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+ICON_DIR="/usr/share/touchpad-osd"
+
+case "${1:-}" in
+    enabled)
+        ICON="$ICON_DIR/touchpad-enable-icon.svg"
+        MESSAGE="Enabled"
+        ;;
+    disabled)
+        ICON="$ICON_DIR/touchpad-disable-icon.svg"
+        MESSAGE="Disabled"
+        ;;
+    *)
+        echo "Usage: touchpad-osd {enabled|disabled}" >&2
+        exit 2
+        ;;
+esac
+
+exec notify-send -t 2000 -i "$ICON" "Touchpad" "$MESSAGE"

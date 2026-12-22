@@ -4,3 +4,8 @@ usr/share/man
 usr/share/X11
 debian/local/51-synaptics-quirks.conf	usr/share/X11/xorg.conf.d
 debian/local/66-xorg-synaptics-quirks.rules	lib/udev/rules.d
+debian/local/touchpad-osd/touchpad-osd usr/bin
+debian/local/touchpad-osd/touchpad-notifier usr/bin
+debian/local/touchpad-osd/touchpad-notifier.desktop etc/xdg/autostart
+debian/local/touchpad-osd/touchpad-enable-icon.svg usr/share/touchpad-osd
+debian/local/touchpad-osd/touchpad-disable-icon.svg usr/share/touchpad-osd

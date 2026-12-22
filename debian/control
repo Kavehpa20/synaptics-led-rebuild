@@ -25,7 +25,9 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${xinpdriver:Depends},
- ${misc:Depends}
+ ${misc:Depends},
+ xinput,
+ libnotify-bin
 Conflicts: xorg-driver-synaptics
 Replaces: xorg-driver-synaptics
 Provides: ${xinpdriver:Provides}, xorg-driver-synaptics

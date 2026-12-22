@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Touchpad Notifier
+Comment=Show notifications when the Synaptics touchpad is enabled or disabled
+Exec=/usr/bin/touchpad-notifier
+Terminal=false
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
