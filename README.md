@@ -91,3 +91,42 @@ Do not disable security updates permanently.
 - Custom integration by Kavehpa20
 
 Original licenses and copyright notices apply.
+
+## Optional DKMS support (experimental)
+
+First install the standard driver using:
+
+    ./install.sh
+
+Then, optionally enable DKMS:
+
+    ./install-dkms.sh
+    sudo reboot
+
+Check DKMS status:
+
+    dkms status
+
+Features:
+
+- Automatic module build for supported kernel updates.
+- Bundled modified kernel driver source.
+- Independent from the standard installer.
+- Restricted to the Linux 6.14 kernel family.
+
+Validation:
+
+- Standalone module compilation verified on 6.14.0-37-generic.
+- Kernel vermagic verified.
+- Full DKMS installation and automatic rebuild not yet tested.
+
+Limitations:
+
+- Compatibility with other 6.14 releases is not guaranteed.
+- Newer kernel families require source adaptation.
+- GCC 13 and matching kernel headers are required.
+- The standard uninstall script does not remove DKMS registration.
+
+Kernel source baseline:
+Ubuntu linux-hwe-6.14, version 6.14.0-37.37~24.04.1.
+
