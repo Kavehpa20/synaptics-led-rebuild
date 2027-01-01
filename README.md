@@ -112,7 +112,7 @@ Features:
 - Automatic module build for supported kernel updates.
 - Bundled modified kernel driver source.
 - Independent from the standard installer.
-- Restricted to the Linux 6.14 kernel family.
+- Build attempts are enabled for all kernel versions.
 
 Validation:
 
@@ -122,8 +122,8 @@ Validation:
 
 Limitations:
 
-- Compatibility with other 6.14 releases is not guaranteed.
-- Newer kernel families require source adaptation.
+- Compatibility with untested kernel versions is not guaranteed.
+- Newer kernel families may require source adaptation.
 - GCC 13 and matching kernel headers are required.
 - The standard uninstall script does not remove DKMS registration.
 

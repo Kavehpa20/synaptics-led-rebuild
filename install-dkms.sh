@@ -7,10 +7,6 @@ VERSION="1.0"
 KERNEL="$(uname -r)"
 DEST="/usr/src/$NAME-$VERSION"
 
-if [[ "$KERNEL" != 6.14.* ]]; then
-    echo "Unsupported kernel: $KERNEL"
-    exit 1
-fi
 
 if [[ -d /sys/firmware/efi ]]; then
     if ! command -v mokutil >/dev/null ||
