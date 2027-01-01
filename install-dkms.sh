@@ -37,7 +37,7 @@ sudo dkms build -m "$NAME" -v "$VERSION" -k "$KERNEL"
 
 echo "DKMS build completed."
 
-sudo dkms install -m "$NAME" -v "$VERSION" -k "$KERNEL"
+sudo dkms install -m "$NAME" -v "$VERSION" -k "$KERNEL" --force
 
 OLD="/lib/modules/$KERNEL/updates/psmouse.ko"
 
@@ -49,7 +49,18 @@ sudo depmod -a "$KERNEL"
 sudo update-initramfs -u -k "$KERNEL"
 
 sudo dkms status
-modinfo -n psmouse
+
+MODULE_PATH="$(modinfo -k "$KERNEL" -n psmouse)"
+
+case "$MODULE_PATH" in
+    */updates/dkms/psmouse.ko*)
+        echo "Verified: $MODULE_PATH"
+        ;;
+    *)
+        echo "ERROR: DKMS module is not selected."
+        exit 1
+        ;;
+esac
 
 echo "DKMS module installed."
 echo "Reboot required."
